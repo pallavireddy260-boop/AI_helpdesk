@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Helpdesk</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h2>AI <span>Helpdesk</span></h2>
+        <p>Smart IT Support and Incident Resolution</p>
+    </header>
+
+    <main class="container">
+
+        <h1>How can we help you?</h1>
+
+        <p class="subtitle">
+            Describe your IT problem and get an instant solution.
+        </p>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="problem"
+                placeholder="Describe your IT problem here..."
+            >
+
+            <button id="searchBtn" onclick="findSolution()">
+                Search
+            </button>
+        </div>
+
+        <div class="suggestions">
+            <p>Try these examples:</p>
+
+            <button onclick="setProblem('WiFi is not connecting')">
+                Wi-Fi problem
+            </button>
+
+            <button onclick="setProblem('Printer is not working')">
+                Printer problem
+            </button>
+
+            <button onclick="setProblem('I forgot my password')">
+                Password problem
+            </button>
+        </div>
+
+        <section id="result" class="result" hidden>
+            <h2>AI Suggested Solution</h2>
+            <pre id="solution"></pre>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>AI Powered Autonomous IT Helpdesk</p>
+        <p>Intelligent • Fast • Reliable</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+</body>
+</html>
